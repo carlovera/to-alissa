@@ -1,0 +1,365 @@
+body {
+  background: radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 107, 157, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 195, 230, 0.4) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 40%,
+      rgba(255, 182, 193, 0.2) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #ffeef7 0%, #ffe0f0 30%, #ffd1e8 60%, #ffb6d9);
+  font-family: "Arial", sans-serif;
+  color: #333;
+  min-height: 100vh;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+h1 {
+  font-size: 2.5em;
+  color: #8b2558;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(255, 107, 157, 0.3);
+  text-align: center;
+  font-style: italic;
+}
+.form-container {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 350px;
+  max-width: 400px;
+  margin: auto;
+  display: block;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+textarea {
+  width: 300px;
+  max-width: 500px;
+  height: 100px;
+  padding: 10px;
+  border: 2px solid #ff69b4;
+  border-radius: 10px;
+  font-size: 1em;
+  font-family: "Arial", sans-serif;
+  resize: none;
+  box-shadow: 0 4px 8px rgba(255, 105, 180, 0.2);
+}
+.btn {
+  margin-top: 5px;
+  position: relative;
+  background: #ff69b4;
+  color: white;
+  border: none;
+  padding: 5%;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1em;
+  box-shadow: 0 4px 8px rgba(255, 105, 180, 0.4);
+  text-shadow: 2px 2px 8px rgba(255, 107, 157, 0.3);
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background: #ff85c1;
+  box-shadow: 0 6px 12px rgba(255, 105, 180, 0.6);
+  transform: translateY(-2px);
+}
+p {
+  margin-top: 3px;
+  margin-bottom: 2px;
+  color: #8b2558;
+  font-style: italic;
+  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+}
+.message {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  line-height: 1.6em;
+  font-size: 1em;
+  color: #8b2558;
+  text-align: center;
+  text-shadow: 2px 2px 8px rgba(255, 107, 157, 0.3);
+  background-color: #ffe0f0;
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(255, 105, 180, 0.2);
+  margin-left: 5%;
+  margin-right: 5%;
+  border-radius: 15px;
+  overflow: hidden;
+  word-wrap: break-word;
+  text-align: justify;
+}
+.fade-out {
+  animation: fadeOut 0.6s forwards;
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.fade-in {
+  animation: fade-in 0.6s forwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.player-container {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(225, 225, 225, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.5);
+  padding: 12px 18px;
+  max-width: 300px;
+  margin: auto;
+  margin-top: 15px;
+  width: 100%;
+  animation: slideIn 1s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.progress-container {
+  margin-bottom: 5px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-bar:hover {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.6)
+  );
+  border-radius: 3px;
+  width: 35%;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.progress-bar:hover .progress-fill::after {
+  opacity: 1;
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  font-weight: 300;
+}
+
+.control-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.control-button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white;
+  font-size: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.control-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.control-button:active {
+  transform: scale(0.95);
+}
+
+.main-play-button {
+  background: rgba(255, 255, 255, 0.2);
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.main-play-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.control-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.control-button:hover::before {
+  left: 100%;
+}
+
+.floating-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float 6s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.current-song-indicator {
+  text-align: center;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+@media (max-width: 480px) {
+  .player-container {
+    padding: 30px 25px;
+    margin: 10px;
+  }
+
+  .control-button {
+    width: 45px;
+    height: 45px;
+    font-size: 14px;
+  }
+
+  .main-play-button {
+    width: 55px;
+    height: 55px;
+    font-size: 16px;
+  }
+}
+#next-button {
+  padding: 10px 20px;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(45deg, #ff6b9d, #ffc3e6);
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  margin-bottom: 20px;
+  width: fit-content;
+  margin: 20px auto;
+  display: none;
+}
+#next-button:hover {
+  background: linear-gradient(45deg, #ffc3e6, #ff6b9d);
+  box-shadow: 0 15px 35px rgba(255, 107, 157, 0.6);
+}

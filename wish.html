@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>to alissa</title>
+    <link rel="icon" type="image/png" href="icon1.png" />
+    <link rel="stylesheet" href="wish.css" />
+  </head>
+  <body>
+    <audio id="background-audio"></audio>
+    <h1 class="title">make a wish for alissa!</h1>
+    <div class="form-container">
+      <form id="form" type="text" method="POST">
+        <textarea
+          class="textarea"
+          name="wish"
+          rows="10"
+          placeholder="Type your wish here..."
+        ></textarea>
+        <br />
+        <p><strong>push here</strong></p>
+        <button type="submit" class="btn"></button>
+      </form>
+      <div id="output"></div>
+    </div>
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="player-container">
+      <div class="current-song-indicator" id="songIndicator"></div>
+      <div class="progress-container">
+        <div class="progress-bar" onclick="seekTo(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-display">
+          <span id="currentTime">0:00</span>
+          <span id="totalTime">4:28</span>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="control-button" onclick="previousTrack()">⏮</div>
+        <div
+          class="control-button main-play-button"
+          onclick="togglePlaylist()"
+          id="mainPlay"
+        >
+          ⏸
+        </div>
+        <div class="control-button" onclick="nextTrack()">⏭</div>
+      </div>
+    </div>
+    <div class="message" id="message" style="display: none">
+      <p style="text-align: center; font-weight: bold">
+        happy birthday alissa, Wishing you a birthday filled with love, fun, and
+        happiness.
+      </p>
+      <br />ciee ada yang ultah nih, gimana perasaan alissa hari ini? pasti
+      bahagia sih harusnya, dihari ulang tahun alissa ini I'll make a wish for
+      u, semoga alissa sehat, panjang umur dan bahagia selalu, semoga diumur ini
+      alissa bisa menjadi lebih baik dan selalu menjadi yang terbaik 'cause I
+      know ur the best', dan pastinya semoga semua wish alissa terkabul.
+      <br />btw, aku yang pertama ngucapin kah? soalnya aku ingin jadi orang
+      pertama yang ngucapin <i>"happy birthday"</i> buat alissa, dan nggak hanya
+      selamat ulang tahun aja sih, aku ingin jadi orang pertama yang selalu ada
+      buat alissa, orang pertama yang buat alissa tersenyum dan bahagia, orang
+      pertama yang selalu siap mendengar semua cerita dan keluh kesah alissa,
+      and
+      <i
+        >I want to be the first person who's always ready for u no matter
+        what</i
+      >. <br />kalo alissa pengen cerita atau butuh apapun bilang aja gapapa
+      kok, aku akan selalu ada buat alissa. alissa juga tau gimana perasaanku ke
+      kamu, alissa ga perlu takut gabisa ngasih feedback ke aku, I did it cause
+      I love u, jadi kalo ada sesuatu bilang aja, aku selalu ready buat alissa.
+      oh iya kira-kira perkembanganku udah berapa persen? 20%? 30%? atau udah
+      100%? wkwk.... kalo ada kesempatan buatku bilang yaa sa, I'll be waiting
+      for u. <br />sebenernya masih banyak yang ingin kuungkapkan tapi keknya
+      ini udah kepanjangan hehe... but u know alissa itu cewe paling perfect
+      yang pernah kutemui cantik, baik, lucu, asik, ceria dan semua hal positif
+      ada di alissa. jadi di umur ini dan seterusnya tetep jadi alissa yang
+      seperti itu okee?
+      <p class="typing" style="font-weight: bold; text-align: center">
+        sehat dan bahagia selalu my fav girl🫶🏻
+      </p>
+    </div>
+    <div style="align-items: center">
+      <a href="index.html" id="next-button" class="next-button">Return</a>
+    </div>
+    <script src="wish.js"></script>
+  </body>
+</html>
